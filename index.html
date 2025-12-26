@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Salman University - Nursing Exam Details</title>
+    <style>
+        /* ================= Reset & Base Styles ================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #1a1a1a;
+            padding-bottom: 80px; /* Space for fixed footer */
+            overflow-x: hidden;
+        }
+
+        /* ================= Background Animation ================= */
+        body {
+            background: linear-gradient(-45deg, #FFD700, #ffffff, #DAA520, #ffffff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ================= Header & Info ================= */
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .author-name {
+            font-size: 1.8rem;
+            font-weight: 900; /* Extra Bold */
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .course-info {
+            font-size: 1.3rem;
+            font-weight: 800; /* Bold */
+            color: #000;
+            margin-bottom: 5px;
+        }
+
+        .exam-date {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* ================= Search Section ================= */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            border-radius: 50px;
+            padding: 15px 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        #searchInput {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            background: transparent;
+        }
+
+        #searchInput::placeholder {
+            color: #999;
+            font-weight: 600;
+        }
+
+        /* ================= Stats Section ================= */
+        .stats-container {
+            text-align: center;
+            margin-bottom: 30px;
+            min-height: 60px;
+        }
+
+        .total-students {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            transition: opacity 0.3s;
+        }
+
+        .days-remaining {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        .color-green { color: #27ae60; }
+        .color-red { color: #c0392b; }
+
+        /* ================= Results Section ================= */
+        .results-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+            display: none; /* Hidden by default */
+        }
+
+        .student-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-right: 5px solid #DAA520;
+            animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .value {
+            font-size: 1.1rem;
+            font-weight: 900; /* Extra Bold */
+            color: #000;
+            text-align: left;
+        }
+
+        /* ================= Legend Section ================= */
+        .legend-section {
+            max-width: 600px;
+            margin: 20px auto;
+            background: rgba(0, 0, 0, 0.03);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            display: none; /* Hidden initially */
+        }
+
+        .legend-title {
+            font-weight: 800;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+        }
+
+        .legend-item {
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: 700;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* ================= Footer ================= */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        /* ================= Responsive ================= */
+        @media (max-width: 600px) {
+            .author-name { font-size: 1.4rem; }
+            .course-info { font-size: 1.1rem; }
+            .value { font-size: 1rem; }
+            .search-box { padding: 10px 20px; }
+            #searchInput { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="author-name">By Mohamed Salah</div>
+        <div class="course-info">Principles of Management - (Online) (MGT121)</div>
+        <div class="exam-date">التاريخ: 2025/12/31 (الأربعاء)</div>
+    </header>
+
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ابحث برقم ID أو الاسم الكامل (بالضبط)..." autocomplete="off">
+        </div>
+    </div>
+
+    <div class="stats-container">
+        <div id="totalStudents" class="total-students">إجمالي عدد الطلاب: 0</div>
+        <div id="daysRemaining" class="days-remaining"></div>
+    </div>
+
+    <div id="resultsContainer" class="results-container">
+        <!-- Student Card will be injected here -->
+    </div>
+
+    <div id="legendSection" class="legend-section">
+        <div class="legend-title">يرجى الملاحظة: توضيح القاعات</div>
+        <div class="legend-grid">
+            <div class="legend-item">A → L3</div>
+            <div class="legend-item">B → L4</div>
+            <div class="legend-item">C → L2</div>
+            <div class="legend-item">D → L1A</div>
+            <div class="legend-item">E → L1B</div>
+        </div>
+    </div>
+
+    <footer>
+        Final Nursing Exams – Level 2
+    </footer>
+
+    <script>
+        // ================= Data Source (Parsed from ilovepdf_merged (6).pdf) =================
+        // Structure: ID, Name, Facility, StartTime, EndTime
+        const rawStudentData = [
+            // === Group 1: 04:15 PM to 05:45 PM (L1b) ===
+            { id: "224101096", name: "Yasmine Ramadan Hassan Nasr", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101097", name: "Fatma Mohamed Abdelfattah Kotb", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101098", name: "Hager Mahmoud Mohamed Mahmoud Ali", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101100", name: "Amera Meslhy Esmail Ali", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101101", name: "Habiba Shaaban Mohamed Abd El-Halim Allam", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101103", name: "Habiba Mohamed Mahmoud Mohamed Salem", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101104", name: "Hanaa Wagih Abdelwahab Zaki Shiekh", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101105", name: "Ahmad Essam Awad Muhammad Al Said", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101106", name: "Ahmed Shaaban Muhammad Ali Muhammad Issa", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101107", name: "Muhammad Rabie Muhammad Abdel Hamid Jaber", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101108", name: "Youssef Nashaat Abdullah Abdul Salam El-Saka", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101109", name: "Mostafa Nasser Younis Alzeftawi", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101110", name: "Fares Abdeltwab Kamal Elshshtawy", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101111", name: "Ahmed Hazem Elsaid Hamed Yousef", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101112", name: "Yousef Basem Abd Elkadir Elsayed Elnimr", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101113", name: "Karim Mahmoud Mohamed Saad Mohamed", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101114", name: "Youssif Ahmed Mohamed Fathallah Alazamy", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101115", name: "Alaa Adel El Sayed Shousha", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101117", name: "Haneen Mohammed Ali Hassan Ebrahem", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101119", name: "Ahmed Mahmoud Mohamed Saad Mohamed", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101120", name: "Sherif Ashraf Mohammed Elnakib", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101122", name: "Musad Ibrahim Musad Nasef", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101124", name: "Arwa Elsayed Mahmoud Abdel Shafy Sharaf", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101125", name: "Mohamed Abd Elfattah Elshahat Zaki Abd Elmageed", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101127", name: "Mazen Mohamed Haroun Mohamed", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101128", name: "Rawan Ahmed Kamal Ftouh Warda", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101129", name: "Malak Mohamed Alsayed Abo Alella", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101132", name: "Rehab Mohamed Mostafa Elsayed Lahloba", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101134", name: "Ahmed Mohamed Farid Mohamed Eid", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101135", name: "Maryam Abd Elaziz Mahrous Mohamed Elfiky", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101138", name: "Muhannad Ahmed Abdel Halim Suleiman Dunia", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101139", name: "Ahmed Ali El-Din Ibrahim Abdel-Wahab", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101141", name: "Alhassan Ali Hassan Ali Ibrahim", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101142", name: "Haidy Elsayd Mohamed Elsayd", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101143", name: "Tarek Alsaeed Mohamad Ali Abdullah", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101144", name: "Eman Mohamed Elsaied Abdallah", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101145", name: "Muhammad Al-Sayed Abdel-Wadud", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101146", name: "Mohamed Samy Lotfy Hassan Behery", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101147", name: "Samaa Ahmed Mahmoud Ahmed", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101148", name: "Fayza Fahmy Gamal Fahmy Hanafi", fac: "L1b", start: "04:15 PM", end: "05:45 PM" },
+
+            // L1a (04:15 PM)
+            { id: "221101323", name: "Mahmoud Eid Masoud Abdel Razzaq Muhammad", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "221101327", name: "Mostafa Hemdan Elmaghawry Shehata", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "221101331", name: "Nada Amr Al-Marai Daoud", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "221101339", name: "Shimaa Mohamed Gomaa Mamoun", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222100907", name: "Hasnaa Hasan Ebrahim Ali Shelel", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222100914", name: "Omnia Elsayed Ragab Elkassas", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222100926", name: "Amr Mohamed Imran Mohamed Imran", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222100934", name: "Shahd Ahmed Tawfiq Khfaga", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222100953", name: "Mahmoud Khaled Abdelsalam Ebrahem", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222100955", name: "Aya Mohamed Soliman Mohamed Afify", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222100978", name: "Moustafa Hany Moustafa Salem", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222100982", name: "Mostafa Said Mahmoud Sayed", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222100987", name: "Ahmed Mahmoud Mohamed Mahmoud Elsamahy", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222100990", name: "Shereen Abdel Hamid Mohamed Saad Jamei", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222100998", name: "Shahd Mohamed Abdlmoghney Mohamed", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222101000", name: "Ehab Farag Eid Yousef", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222101014", name: "Mohamed Sherif Naeem Khalafallah", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222101020", name: "Ahmed Ali Khalaf Zawaky", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222101027", name: "Ahmed Magdy Eldsoky Khafagy", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "222101030", name: "Engy Elaraby Mohamed Ahmed Razik", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223100912", name: "Mohamed Salah Abdo Abdo Ramadan", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223100922", name: "Amr Moussa Mahmoud Abdallah Bayoumi", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223100927", name: "Abanob Amil Amil Wahba Zakhary", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223100930", name: "Abdelrahman Ali Ali Mabrouk Ali", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223100942", name: "Ahmed Abdel Nabi Mohamed Ibrahim Mohamed", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223100947", name: "Ahmed Gamal Abdel Dayem Abbas", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223100981", name: "Aya Attia Abdelhamed Attia Attia", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223100987", name: "Basant Hany Ibrahim Ramadan Mohamed", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101011", name: "Hamza Abdhamed Hamza Ahmed Ali", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101016", name: "Hazem Mohamed Eid Mahmoud Fayoud", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101051", name: "Menaaalla Ibrahim Muhammad Muhammad Bayoumi", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101065", name: "Mohamed Atef Atef Mohamed Elghanam", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101069", name: "Mohamed Emad Emad Mohamed Yuossf", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101071", name: "Mohamed Fathi Mohamed Fathi Halhul", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101075", name: "Mohamed Mahrous Morgan Mohamed Morgan", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101093", name: "Mustafa Ashraf Mustafa Al-Zayat", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101104", name: "Omar Ebrahem Ebrahem Samer Amer", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101118", name: "Rovan Ahmed Abu Zaid Ali", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101144", name: "Sherif Shabaan Shabaan Mohamed Ali", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101156", name: "Yousef Anwar Mahmud Ahmad Elwakel", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101176", name: "Amani Walid Hassan Abdel Hay", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101179", name: "Ali Muhammad Abdel Tawab Badawi", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101194", name: "Muhammad Ayman Abdel Salam Rady", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "223101199", name: "Mariam Soliman Mohamed Mossa Salem", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101053", name: "Hesham Hany Hegazy Osman", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101054", name: "Ebrahim Ahmad Ebrahim Ahmad", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101055", name: "Belal Ali Mohmed Mostafa Eladly", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101056", name: "Basant Mahmoud Aly Elbana", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101057", name: "Nader Elsayed Ali Gamal Eldeen", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101058", name: "El Sayed Mohamed Awad Abdelmaqsoud", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101059", name: "Ramadan Elsayed Ramadan Saad Mohammed", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101060", name: "Ola Ramadan Mohamed Bekhit", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101061", name: "Hajar Sobhy Ebrahem Elmesany", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101063", name: "Abdelrahman Khatab Shaban Khatab Dyab", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101065", name: "Yousef Ashraf Bayuwmi El Tayar", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101067", name: "Aya Ahmed Ragab Tawfiq", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101069", name: "Mohamed Gomaa Elsaid Abdulaziz Al-Jaljmouni", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101070", name: "Abdullah Essam Suleiman Haraz", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101072", name: "Asmaa Hassan Mohamed Elakad Mohamed Ali", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101077", name: "Hager Mohamed Ragab Khames", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101079", name: "Fatema Mohammed Abdel Rahman Yeusf", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101080", name: "Merna Esmael Mohamed Ebrahim Elkat", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101081", name: "Ganna Hassan Ahmed Ramadan", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101083", name: "Omar Mohammed Al-Sayed Mohammed Abu Al-Anin", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101085", name: "Omar Farahat Mohamed Khalifa", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101087", name: "Waad Saleh Nser Saleh", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101088", name: "Noorhan Khallaf Thabit Ali Khallaf", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101089", name: "Maryam Said Abdelsabour Mohamed Elsayed", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101090", name: "Fayza Mohamed Elsayed Mohamed Saad", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101095", name: "Shahd Waled Slama Zakaria", fac: "L1a", start: "04:15 PM", end: "05:45 PM" },
+
+            // L2 (04:15 PM)
+            { id: "224101149", name: "Aya Naser Saad Eldamaty", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101150", name: "Yasmeen Elmorshedy Mohamed Moustafa", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101154", name: "Mohamed Waled Hamdy Elsayed Hamed", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101157", name: "Basmala Mohamed Mohamed Alsayed Khattab", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101159", name: "Hana Hani Ayat Baghdadi Muhammad", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101160", name: "Menna Ahmed Elsaeed Ahmed Eltorgey", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101162", name: "Rahma Emad Eldeen Brakat Abdelfataah", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101163", name: "Hebaa Mohamed Hassan Mohamed Abderazak Sadaka", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101165", name: "Hager Ali Elmeraey Dawood", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101166", name: "Ahmed Hossam Abdelhamed Khalil", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101167", name: "Alaa Ali Abdel Aziz Abdel Aziz Sayed Al Ahl", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101168", name: "Esraa Ramadan Goda Hemada Abdel-Aziz", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101169", name: "Mahmoud Khaled Esmaeel Esmaeel Esaa", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101170", name: "Arwa Nasem Saleh Abdalghafar Basha Khald", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101171", name: "Omnia Saad Ibrahim Saad Ismail", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101172", name: "Ehab Ali Mohamed Ali Mousa", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101173", name: "Abeer Magdy Saber Mohamed", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101174", name: "Dina Ahmed Mahmoud Abdul Hamid Alsayed", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101175", name: "Ibraheem Hussen Hussen Mohamed Elmowafy", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101176", name: "Ziad Abdullah Kamel Mohamed Metwally", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101177", name: "Heba Esmaiel Abdullah Mohamed Elsayed", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101180", name: "Ismail Abdulnabee Ismai Abdulnabee Meklash", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101181", name: "Kamel Mohamed Kamel Hassen", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101184", name: "Ahmed Hamed Mousa Khader El-Shenawy", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101185", name: "Hasnaa Mohamed Ali Ali Alganyni", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101186", name: "Mohamed Yasser Hamed Aid", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101187", name: "Mohamed Hassan Shaban Shlokamy", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101188", name: "Mahmoud Abdo Alborai Hassa7Nien", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101189", name: "Basmala Hemida Sloma Hemida", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101191", name: "Nour Saad El Sayed Saad", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101192", name: "Rawan Rezq Mahmoud Ellebda", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101193", name: "Mohamed Mahmud Mohamed Elshenawy Abo Elesaad", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101196", name: "Salsabeel Tarek Ahmed Ali", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101197", name: "Youssef Yasser Hussein Naji Hegazy", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101199", name: "Esraa Ebrahim Salem Ebrahim Salem", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101201", name: "Abdullah Mossad Hamed Zaki Elazazy", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101202", name: "Mennatollah Mohamed Abdelattef Abas Mehrem", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101204", name: "Haneen Aly Mohamed Aly Mohamed", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101205", name: "Zeiad Abdalla Rabia Abdelhady Sherif", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101206", name: "Iyad Nasser Hamdey Ragab", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101209", name: "Ahmed Mohamed Ahmed Osman Mohamed", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101211", name: "Ahmed Nadi Abdalla Mohamed Elsayed", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101212", name: "Nada Othman Omar Mohamad", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101213", name: "Haneen Mohamed Abdelhady Mohamed Bakr", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101214", name: "Mariam Ali Mohamed Ahmed Ali", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101215", name: "Mohamed Abdelazez Hassan Khater", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101217", name: "Abrar Hatem Hussien Ebrahim Hussien", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101218", name: "Mahmoud Yasser Shaban Korany", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101219", name: "Mohamed Hany Salama Mohamed Hasan Salama", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101220", name: "Mostafa Rafek Ismail Ali Allam", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101221", name: "Malak Farag Gomaa Sakr", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101223", name: "Khadiga Ashraf Fathy Abdelkader", fac: "L2", start: "04:15 PM", end: "05:45 PM" },
+
+            // L3 (04:15 PM)
+            { id: "224101224", name: "Mohammed Saber Abdelhameed Elewah", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101227", name: "Zahraa Ibrahim Al-Sayed Ibrahim", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101230", name: "Nada Ahmed El-Moselhy Mohamed Ahmed", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101233", name: "Shorouk Montaser Sabry Abdelsemea Reyad", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101236", name: "Yasmine Adly Shrief Soliman", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101237", name: "Mohamed Sameh Gad Mohamed", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101238", name: "Ezzeldin Samir Salah Hafez Hasona", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101241", name: "Moataz Ahmed Ramadan Ibrahim Azaz", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101243", name: "Nada Elshenawi Hassan Kiwan", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101244", name: "Rania Samy Abdelfdel Hassan Soliman", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101245", name: "Sama Ibrahim Mohamed Abdallah Ibrahim", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101248", name: "Yussef Ahmed Moftah", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101251", name: "Rawan Ramy Mohamed Abdullah Almaghazi", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101252", name: "Menna Allh Mohammed Salah Ali Abo Omar", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101253", name: "Mai Mahmoud Ali Riad", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101256", name: "Mohamed Alaa Abd Elati Abo Elazm Basyouni", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101258", name: "Abdelrahman Mohamed Mohamed Elazab Elbaraday", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101259", name: "Fatma Ibrahim Mohamed Abdelghafar", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101260", name: "Ahmed Hany Ahmed Abdelhamed", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101261", name: "Abd Elbaset Ahmed Elkozamy Elsheshtawy Mohamed", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101262", name: "Mohamed Gawdat Ali Telb Elgebaly", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101264", name: "Farha Mahmoud Hamed Shrife", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101265", name: "Malak Mohamed Ali El Nobi", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101267", name: "Haneen Mahmoud Salah Mabrouk", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101269", name: "Eman Ayman Rezk Abdelhamid Rezk", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101271", name: "Mohamed Elseed Esmail Ahmed Ahmed", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101273", name: "Maryam Emad Fathy Elsayed", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101274", name: "Abdelrhman Said Soliman Khater", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101275", name: "Abdulrahman Juma Salem Abdulhadi", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101276", name: "Alaa Gomaa Mohammed Al Safi Nasr", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101279", name: "Rahma Hossam Mohamed Ahmed Akool", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101280", name: "Basmala Mohamed Elmetwaly Abdelrazik Awad", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101283", name: "Abdul Rahman Musad Mahmoud Tayel", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101284", name: "Mena Mohammad El Said El Gammal", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101286", name: "Hamada Saeed Mahdi Abd Elmaboud", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101287", name: "Mareim Mohamed Mohamed Elgareib", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101288", name: "Habiba Nabil Mohamed Ibrahim Matwaly Hair", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101289", name: "Fatima Gamal Bassiouni Ibrahim Ismail", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101290", name: "Ahmed Saleh Mohammed Ali", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101291", name: "Malek Ahmed Ahmed Abdelkhalek Ahmed", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101292", name: "Youssef Adel Salem Abd Maqsoud", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101293", name: "Aml Mahmoud Mohamed Ibrahem Rizk", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101294", name: "Sara Shaban Abdelaziz Abdelazim", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101295", name: "Menna Ibrahem Mohamed Ali Esaa", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101298", name: "Shams Hashem Saadawi Abdelghani Abdel Maqsoud", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101299", name: "Mohamed Mostafa Mohamed Mostafa Elfeshawy", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101302", name: "Ahmed Reda Mohamed Gooda", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101304", name: "Mohamed Islam Al-Shahat Sayed Gaballah Shoman", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101305", name: "Anas Mahmoud Hasan Hasen", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101306", name: "Ghada Rajab Radwan Ahmed Radwan", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101308", name: "Mohamed Mahmoud Mohamed Mohamed Youssef Zaiter", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101310", name: "Ahmed Shaker Sabry Abdel Rahman Abdel Mawla", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101312", name: "Moaz Mostafa Shaaban Elgamry", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101315", name: "Ahmed Hamed Mohamed Hamed", fac: "L3", start: "04:15 PM", end: "05:45 PM" },
+
+            // L4 (04:15 PM)
+            { id: "224101316", name: "Aliaa Farahat Elsaid Elsaid Elged", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101319", name: "Ahamed Shahat Abdelsalam Mohamed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101320", name: "Mehraeil Azez Amen", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101321", name: "Habiba Maher Mohamed Elmahdy", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101322", name: "Malak Amr Abdelnaby Srour", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101323", name: "Ziad Karim Hussein Abdel Aziz Bayouda", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101328", name: "Mohamed Alsaeed Anwer Mohamed Soudan", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101329", name: "Ahmed Salah Atries Mohamed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101333", name: "Amany Mansour Said Zahran", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101334", name: "Hanen Mohamed Elsaid Badwy Elarga", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101335", name: "Alyaa Anwar Ali Ibrahim", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101336", name: "Yahia Mohammed Yahia Ali", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101337", name: "Maram Mahmoud Mahmoud Elsherbiny", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101339", name: "Eman Saeid Elsaid Ahmed Hablas", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101340", name: "Abd Elrhman Mohamed Salem Mohamed Salem", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101342", name: "Anwar Abdeldayem Hamed Abdeldayem Shaalan", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101343", name: "Mohamed Samir Mohamed Ebrahim Abuziad", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101346", name: "Yaser Mohamed El Sayed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101347", name: "Ahmed Khamis Abdul Latif Abbas", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101348", name: "Hadeer Shiham Elsied Abofarw", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101350", name: "Mohamed Mahmoud Iberaim Elmasery", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101356", name: "Abdullah Mustafa Hassan Salam", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101359", name: "Abdalla Ayman Elsaid Eldeep", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101363", name: "Mahmoud Mohammed Abdulaziz Shaban", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101366", name: "Fatma Hamdi Mohamed Ibrahem Elmezayen", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101367", name: "Hasan Mohamed Ali Abdella", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101368", name: "Hisham Amir Attia Negm Ibrahim", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101369", name: "Heba Masoud Mahmoud Abdulrahman Abdulsalam", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101372", name: "Ibrahim Musa Abdel Sattar Ibrahim", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101373", name: "Saeed Abdelhamid Saeed Eid Alkady", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101374", name: "Yomna Elsayed Ahmed Assaf", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101375", name: "Abdelrhman Nasser Ali Abdelaziz", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101376", name: "Diab Talal Selem Suliman", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101377", name: "Reem Abd Alrahman", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101382", name: "Asmaa Adli Soliman Mostafa", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101383", name: "Tasneem Arafat Atiya Hassan", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101385", name: "Abd Elrahman Helal Ebrahim Abd Elghany", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101386", name: "Dina Mohamed Salah Ahmed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101387", name: "Mohamed Wageeh Abdelmenem Ghaly", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101390", name: "Zaynab Ashraf Mohamed Ahmed Abo Elsayed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101395", name: "Mahmoud Shawky Abdelmeniem Khalil Barakat", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101397", name: "Hussein Atiya Rajab Hussein Al-Atar", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101399", name: "Abdelnasser Ramadan Kamel Ibrahim", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101401", name: "Aliaa Attia Mohamed Hamad Zayed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101402", name: "Mustafa Muhammad Hussein Muhammad Nasser", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101403", name: "Basmala Saber Mohamed Mohamady", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101404", name: "Mariam Mohamed Saed Sleim Hassan", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101406", name: "Ayat Ali Kamal Eldawkhly", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101407", name: "Mariem Abdelghany Ahmed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101409", name: "Shymaa Ayman Aboelmaged Mbark", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101410", name: "Eslam Ahmed Mostafa Mohamed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101412", name: "Ahmed Mohamed Zakaria Kamel", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101413", name: "Abdelrahman Tharwat Abdelrahman Mohamed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101414", name: "Abdelrahman Mostafa Ibrahim Elnahriry", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101415", name: "Samar Ibrahim Alsayed Ibrahim Awad", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101418", name: "Abdullah Ahmed Shehata", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101421", name: "Mariam Hamza Abdelsalam Mansour", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101423", name: "Ibrahim Mohamed Ibrahim Abusalama", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101424", name: "Abanob Wageh Zaki Azer Awadalla", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101425", name: "Mohammed Reda Shawky Othman", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101426", name: "Khalid Ahmed Mahmoud", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101428", name: "Gana Ahmed Elmetwilly Ebrahem", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101429", name: "Alaa Ebrahim Saad Mostafa Elgendy", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101433", name: "Ali Abdelsalam Ali Eldawakhly", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101436", name: "Mohamed Elsayed Moustafa El Sayed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101437", name: "Youssef Raaed Mahmoued Ahmed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101440", name: "Esraa Mohamed Elsayed Abdelrazek", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101441", name: "Tasneem Mohamed Ibrahim Ahmed Elmzain", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101442", name: "Mohamed Elsaaed Mohmoud Elhamaki", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101443", name: "Sally Ibrahim Mohamed Zayed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101444", name: "Zeyad Muhammed Basuoni Ali Basuoni Abo Yosif", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101445", name: "Omar Abd El-Hady El-Sayed El- Azab El- Zayaat", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101446", name: "Asmaa Ahmed Talal Alsayed Atia Bakr", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101447", name: "Abdulrahman Abdullah Shaaban Saad Abdo", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101448", name: "Nesma Ashraf Saiedahmed Kotb", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101450", name: "Ahmed Alas Mohamed Elsayed El Seady", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101451", name: "Mariam Hesham Elsayed Abdellateef Ibrahim", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101452", name: "Zeid Fayz Edres Abdelrahman Edres", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101453", name: "Abdelrhman Mohamed Bsiony Abdo", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101454", name: "Hamza Hesham Abdelaty Abdelhalem Mohamed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101455", name: "Bsmala Sameer Said", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101457", name: "Ahmed Lhab Farid Mohamed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101459", name: "Shady Mohamed Mahrous Sarhan", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101461", name: "Mohamed Abdul Halim Abboud Shalaby", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101462", name: "Ahmed Ragab Abdelrazik Elmetwaly Ragab", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101466", name: "Mai Ali Helal Ali Elzek", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101467", name: "Ahlam Abdel Fattah Abdel Aleem Hassan Hassan", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101471", name: "Ahmed Saeed Mohamed Issa", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101472", name: "Mohamed Khamis El Sayed Mohamed", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101473", name: "Abd El Rahman Waleed Mohamed Abd El Shafy Abo Zaid Ragab", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101477", name: "Sief Haythim Sobhy Elsayed Salem", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101479", name: "Nourhan Samy Shaban Abdelaziz Kasim", fac: "L4", start: "04:15 PM", end: "05:45 PM" },
+
+            // TUR_I102 (04:15 PM)
+            { id: "224101480", name: "Nourhan Mohamed Said", fac: "TUR_I102", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101482", name: "Arwa Gamah Abd Elqader Elzayat", fac: "TUR_I102", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101483", name: "Momen Mohamed Osman Metwaly Farag", fac: "TUR_I102", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101485", name: "Aya Mahmoud Lotfi Mahmoud Ibrahim", fac: "TUR_I102", start: "04:15 PM", end: "05:45 PM" },
+            { id: "224101486", name: "Kareem Ahmed Mohamed Abdelrahman", fac: "TUR_I102", start: "04:15 PM", end: "05:45 PM" }
+        ];
+
+        // ================= Application Logic =================
+        
+        const searchInput = document.getElementById('searchInput');
+        const totalStudentsEl = document.getElementById('totalStudents');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const legendSection = document.getElementById('legendSection');
+        const daysRemainingEl = document.getElementById('daysRemaining');
+
+        // 1. Display Total Students on Load
+        totalStudentsEl.textContent = `إجمالي عدد الطلاب: ${rawStudentData.length}`;
+
+        // 2. Calculate Days Remaining
+        function updateDaysRemaining() {
+            const examDate = new Date('2025-12-31');
+            const today = new Date();
+            
+            // Reset hours to compare dates only
+            today.setHours(0,0,0,0);
+            
+            const diffTime = examDate - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+
+            let text = "";
+            let className = "";
+
+            if (diffDays < 0) {
+                text = "لقد انتهى الامتحان";
+                className = "color-red";
+            } else {
+                if (diffDays > 2) {
+                    text = `متبقي للامتحان: ${diffDays} يوم`;
+                    className = "color-green";
+                } else {
+                    text = `متبقي للامتحان: ${diffDays} يوم`;
+                    className = "color-red";
+                }
+            }
+
+            daysRemainingEl.textContent = text;
+            daysRemainingEl.className = `days-remaining ${className}`;
+        }
+
+        // 3. Search Function
+        searchInput.addEventListener('input', function(e) {
+            const query = e.target.value.trim();
+            
+            // Hide Total Students while searching
+            if (query.length > 0) {
+                totalStudentsEl.style.display = 'none';
+            } else {
+                totalStudentsEl.style.display = 'block';
+                resultsContainer.style.display = 'none';
+                legendSection.style.display = 'none';
+                return;
+            }
+
+            // Exact Match Logic
+            const result = rawStudentData.find(student => 
+                student.id === query || student.name.toLowerCase() === query.toLowerCase()
+            );
+
+            if (result) {
+                displayResult(result);
+            } else {
+                resultsContainer.innerHTML = `<div style="text-align:center; font-weight:bold; font-size:1.2rem;">لا توجد نتائج مطابقة</div>`;
+                resultsContainer.style.display = 'block';
+                legendSection.style.display = 'none';
+            }
+        });
+
+        function displayResult(student) {
+            // Duration is 1.5 hours for this exam
+            const duration = "ساعة ونصف";
+
+            const html = `
+                <div class="student-card">
+                    <div class="card-row">
+                        <span class="label">الاسم:</span>
+                        <span class="value">${student.name}</span>
+                    </div>
+                    <div class="card-row">
+                        <span class="label">الرقم التعريفي (ID):</span>
+                        <span class="value">${student.id}</span>
+                    </div>
+                    <div class="card-row">
+                        <span class="label">القاعة:</span>
+                        <span class="value">${student.fac}</span>
+                    </div>
+                    <div class="card-row">
+                        <span class="label">وقت البدء:</span>
+                        <span class="value">${student.start}</span>
+                    </div>
+                    <div class="card-row">
+                        <span class="label">وقت الانتهاء:</span>
+                        <span class="value">${student.end}</span>
+                    </div>
+                    <div class="card-row">
+                        <span class="label">مدة الامتحان:</span>
+                        <span class="value">${duration}</span>
+                    </div>
+                </div>
+            `;
+
+            resultsContainer.innerHTML = html;
+            resultsContainer.style.display = 'block';
+            legendSection.style.display = 'block';
+        }
+
+        // Initialize
+        updateDaysRemaining();
+
+    </script>
+</body>
+</html>
